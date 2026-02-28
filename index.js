@@ -67,6 +67,30 @@ app.post('/garments', (req, res) => {
     });
 });
 
+app.patch('/garments/modify-price/:id', (req, res) => {
+    const garmentId = req.params.id;
+    const { price: newPrice } = req.body;
+
+    garmentsDB[garmentId].price = newPrice;
+
+    res.status(200).json({
+        message: 'Garment price updated'
+    });
+
+});
+
+
+app.put('/garments/:id', (req, res) => {
+    const garmentId = req.params.id;
+    const garmentInfo = req.body;
+
+    garmentsDB[garmentId] = garmentInfo;
+
+    res.status(200).json({
+        message: 'garment updated'
+    });
+});
+
 
 
 
