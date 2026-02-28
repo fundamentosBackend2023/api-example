@@ -1,0 +1,33 @@
+
+const garmentsDB = {};
+
+class Garment {
+    constructor(){}
+
+    static getAllGarments(minPrice, maxPrice){
+
+        if(!minPrice) minPrice = 0;
+        if(!maxPrice) maxPrice = Infinity;
+
+        const selectedGarments = {};
+        for(const [key, value] of Object.entries(garmentsDB)){
+            const priceOk = value.price >= minPrice && value.price <= maxPrice;
+
+            if(priceOk) selectedGarments[key] = value;
+
+        }
+
+        return selectedGarments;
+
+    }
+
+    static createGarment(garmentInfo){
+        const garmentIndex = Object.keys(garmentsDB).length;
+        garmentsDB[garmentIndex] = garmentInfo;
+        return true;
+    }
+
+
+}
+
+module.exports = Garment;
