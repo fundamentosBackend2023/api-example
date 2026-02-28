@@ -2,9 +2,6 @@ const express = require('express');
 const garmentRouter = express.Router();
 const garmentServices = require('../services/garmentsServices');
 
-//! Garments api
-//const garmentsDB = {};
-
 garmentRouter.get('/garments', (req, res) => {
     let { minPrice, maxPrice } = req.query;
 
@@ -18,7 +15,8 @@ garmentRouter.get('/garments', (req, res) => {
 
 garmentRouter.get('/garments/:id', (req, res) => {
     const garmentId = req.params.id;
-    const retrievedGarment = garmentsDB[garmentId];
+
+    const retrievedGarment = garmentServices.getOneGarment(garmentId);
 
     res.status(200).json({
         messsage: 'Required garment',
@@ -40,7 +38,7 @@ garmentRouter.patch('/garments/modify-price/:id', (req, res) => {
     const garmentId = req.params.id;
     const { price: newPrice } = req.body;
 
-    garmentsDB[garmentId].price = newPrice;
+    garmentServices.modifyPrice(garmentId, newPrice);
 
     res.status(200).json({
         message: 'Garment price updated'
@@ -53,7 +51,7 @@ garmentRouter.put('/garments/:id', (req, res) => {
     const garmentId = req.params.id;
     const garmentInfo = req.body;
 
-    garmentsDB[garmentId] = garmentInfo;
+    garmentServices.updateGarment(garmentId, garmentInfo);
 
     res.status(200).json({
         message: 'garment updated'
@@ -62,9 +60,8 @@ garmentRouter.put('/garments/:id', (req, res) => {
 
 garmentRouter.delete('/garments/:id', (req, res) => {
     const garmentId = req.params.id;
-    const retrievedGarment = garmentsDB[garmentId];
 
-    delete garmentsDB[garmentId];
+    const retrievedGarment = garmentServices.deleteGarment(garmentId);
 
     res.status(200).json({
         message: 'Garment deleted',

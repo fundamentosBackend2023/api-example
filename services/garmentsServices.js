@@ -21,12 +21,34 @@ class Garment {
 
     }
 
+    static getOneGarment(garmentId){
+        const retrievedGarment = garmentsDB[garmentId];
+        return retrievedGarment;
+    }
+
     static createGarment(garmentInfo){
         const garmentIndex = Object.keys(garmentsDB).length;
         garmentsDB[garmentIndex] = garmentInfo;
         return true;
     }
 
+    static modifyPrice(garmentId, newPrice){
+        garmentsDB[garmentId].price = newPrice;
+        return true;
+    }
+
+    static updateGarment(garmentId, garmentInfo){
+        garmentsDB[garmentId] = garmentInfo;
+        return true;
+    }
+
+    static deleteGarment(garmentId){
+        const retrievedGarment = garmentsDB[garmentId];
+
+        delete garmentsDB[garmentId];
+
+        return retrievedGarment;
+    }
 
 }
 
