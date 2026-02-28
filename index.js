@@ -40,9 +40,22 @@ app.get('/hello/special', (req, res) => {
 const garmentsDB = {};
 
 app.get('/garments', (req, res) => {
+    let { minPrice, maxPrice } = req.query;
+
+    if(!minPrice) minPrice = 0;
+    if(!maxPrice) maxPrice = Infinity;
+
+    const selectedGarments = {};
+    for(const [key, value] of Object.entries(garmentsDB)){
+        const priceOk = value.price >= minPrice && value.price <= maxPrice;
+
+        if(priceOk) selectedGarments[key] = value;
+
+    }
+
     res.status(200).json({
-        message: 'Registered Garments',
-        garments: garmentsDB
+        message: 'Required Garments',
+        garments: selectedGarments
     });
 });
 
