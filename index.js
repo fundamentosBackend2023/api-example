@@ -2,6 +2,8 @@ const express = require('express');
 const app = express();
 const garmentRouter = require('./routers/garmentsRoute')
 
+//! Tarea: Realizar las 5 acciones (Crear, ver todos, ver uno, actualizar y borras)
+//!        para la entidad Cliente
 
 const port = process.env.PORT;
 
