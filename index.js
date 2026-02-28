@@ -91,7 +91,18 @@ app.put('/garments/:id', (req, res) => {
     });
 });
 
+app.delete('/garments/:id', (req, res) => {
+    const garmentId = req.params.id;
+    const retrievedGarment = garmentsDB[garmentId];
 
+    delete garmentsDB[garmentId];
+
+    res.status(200).json({
+        message: 'Garment deleted',
+        retrievedGarment
+    });
+
+});
 
 
 
