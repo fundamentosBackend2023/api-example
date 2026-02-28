@@ -1,5 +1,4 @@
-
-const garmentsDB = {};
+const garmentsDB = require('../libs/garmentsLibs');
 
 class Garment {
     constructor(){}
