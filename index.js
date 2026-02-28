@@ -18,6 +18,7 @@ const specificMw = (req, res, next) => {
     next();
 }
 
+app.use(express.json());
 app.use(globalMw) // Enlazando un mw de forma global
 app.use('/hello', hierarMw); // Enlazando un mw de manera jerárquica
 
@@ -34,6 +35,33 @@ app.get('/hello',
 app.get('/hello/special', (req, res) => {
     res.send('HELLOOOOOOOOOO!!');
 });
+
+//! Garments api
+const garmentsDB = {};
+
+app.get('/garments', (req, res) => {
+    res.status(200).json({
+        message: 'Registered Garments',
+        garments: garmentsDB
+    });
+});
+
+app.post('/garments', (req, res) => {
+    const garmentInfo = req.body;
+
+    const garmentIndex = Object.keys(garmentsDB).length;
+    garmentsDB[garmentIndex] = garmentInfo;
+
+    res.status(201).json({
+        message: 'Garment created'
+    });
+
+});
+
+
+
+
+
 
 app.listen(port, () => {
     console.log('Listening on port',port);
