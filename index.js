@@ -46,6 +46,16 @@ app.get('/garments', (req, res) => {
     });
 });
 
+app.get('/garments/:id', (req, res) => {
+    const garmentId = req.params.id;
+    const retrievedGarment = garmentsDB[garmentId];
+
+    res.status(200).json({
+        messsage: 'Required garment',
+        garment: retrievedGarment
+    });
+});
+
 app.post('/garments', (req, res) => {
     const garmentInfo = req.body;
 
@@ -55,7 +65,6 @@ app.post('/garments', (req, res) => {
     res.status(201).json({
         message: 'Garment created'
     });
-
 });
 
 
