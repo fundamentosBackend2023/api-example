@@ -1,33 +1,22 @@
 const express = require('express');
 const app = express();
-const garmentRouter = require('./routers/garmentsRoute')
+const { globalMw, hierarMw, specificMw } = require('./middlewares/sampleMw');
+const garmentRouter = require('./routers/garmentsRoute');
 
 //! Tarea: Realizar las 5 acciones (Crear, ver todos, ver uno, actualizar y borras)
 //!        para la entidad Cliente
 
 const port = process.env.PORT;
 
-const globalMw = (req, res, next) => {
-    console.log('Hello from global mw');
-    next();
-}
-
-const hierarMw = (req, res, next) => {
-    console.log('This is a hierarchy mw');
-    next();
-}
-
-const specificMw = (req, res, next) => {
-    console.log('Specific execution');
-    next();
-}
-
+// Enlace de middlewares
 app.use(express.json());
 app.use(globalMw) // Enlazando un mw de forma global
 app.use('/hello', hierarMw); // Enlazando un mw de manera jerárquica
 
+// Enlazando routers
 app.use('/', garmentRouter);
 
+// Endpoints de prueba
 app.get('/', (req, res) => {
     res.json({ message: 'hello'})
 });
