@@ -1,5 +1,6 @@
 const express = require('express');
 const app = express();
+const connectDB = require('./config/db')
 const { globalMw, hierarMw, specificMw } = require('./middlewares/sampleMw');
 const { printErrorHandler, generalErrorHandler } = require('./middlewares/errorHandlers');
 const garmentRouter = require('./routers/garmentsRouters');
@@ -39,6 +40,16 @@ app.get('/hello/special', (req, res) => {
 app.use(printErrorHandler);
 app.use(generalErrorHandler);
 
-app.listen(port, () => {
-    console.log('Listening on port',port);
-});
+const startServer = async () => {
+    try{
+        await connectDB();
+        app.listen(port, () => {
+            console.log('Listening on port',port);
+        });
+    }catch(error){
+        console.log('Error connecting to DB');
+        process.exit(1);
+    }
+}
+
+startServer();

@@ -1,24 +1,29 @@
-const clientDB = require('../libs/clientsLibs');
+const clientModel = require('../libs/clientsLibs');
 const AppError = require('../utils/AppError');
 
 class Client{
     constructor(){}
 
-    static getAll(){
-        return clientDB;
+    static async getAll(){
+        const clients = await clientModel.find();
+
+        return clients;
     }
 
-    static getOne(clientId){
-        const retrievedClient = clientDB[clientId];
+    static async getOne(clientId){
+        const retrievedClient = await clientModel.findById(clientId);
 
         if(!retrievedClient) throw new AppError('Client not found', 404);
 
         return retrievedClient;
     }
 
-    static createClient(clientInfo){
-        const clientIndex = Object.keys(clientDB).length;
-        clientDB[clientIndex] = clientInfo;
+    static async createClient(clientInfo){
+        try{
+            await clientModel.create(clientInfo);
+        }catch(error){
+            throw error;
+        }
     }
 
 }
