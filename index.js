@@ -1,7 +1,8 @@
 const express = require('express');
 const app = express();
 const { globalMw, hierarMw, specificMw } = require('./middlewares/sampleMw');
-const garmentRouter = require('./routers/garmentsRoute');
+const garmentRouter = require('./routers/garmentsRouters');
+const clientRouter = require('./routers/clientsRouters');
 
 //! Tarea: Realizar las 5 acciones (Crear, ver todos, ver uno, actualizar y borras)
 //!        para la entidad Cliente
@@ -15,6 +16,7 @@ app.use('/hello', hierarMw); // Enlazando un mw de manera jerárquica
 
 // Enlazando routers
 app.use('/', garmentRouter);
+app.use('/', clientRouter);
 
 // Endpoints de prueba
 app.get('/', (req, res) => {
