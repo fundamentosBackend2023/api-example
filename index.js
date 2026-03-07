@@ -1,6 +1,7 @@
 const express = require('express');
 const app = express();
 const { globalMw, hierarMw, specificMw } = require('./middlewares/sampleMw');
+const { printErrorHandler, generalErrorHandler } = require('./middlewares/errorHandlers');
 const garmentRouter = require('./routers/garmentsRouters');
 const clientRouter = require('./routers/clientsRouters');
 const ticketRouter = require('./routers/ticketsRouters');
@@ -35,6 +36,8 @@ app.get('/hello/special', (req, res) => {
     res.send('HELLOOOOOOOOOO!!');
 });
 
+app.use(printErrorHandler);
+app.use(generalErrorHandler);
 
 app.listen(port, () => {
     console.log('Listening on port',port);

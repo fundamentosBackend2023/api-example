@@ -1,4 +1,5 @@
 const clientDB = require('../libs/clientsLibs');
+const AppError = require('../utils/AppError');
 
 class Client{
     constructor(){}
@@ -9,6 +10,8 @@ class Client{
 
     static getOne(clientId){
         const retrievedClient = clientDB[clientId];
+
+        if(!retrievedClient) throw new AppError('Client not found', 404);
 
         return retrievedClient;
     }
